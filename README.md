@@ -31,13 +31,13 @@ Full specification: [`docs/scheme.md`](docs/scheme.md). Why v1 had to change: [`
 | `docs/scheme.md` | v2 specification: entities, notation, all phases, message formats, operation counts, requirement mapping |
 | `docs/audit.md` | audit of v1: what was verified, 14 findings and their fixes |
 | `docs/performance-analysis.md` | computational and communication cost, measured |
-| `docs/security-analysis.md` | informal security analysis (in progress) |
+| `docs/security-analysis.md` | informal security analysis: attacker model, all 8 requirements, 12 attacks, limitations |
 | `src/` | C++17 / OpenSSL 3 implementation (TA, RA, vehicle, verifier, judge) |
 | `tests/test_cppa.cpp` | 62 checks: correctness, every requirement, attacks, limitations |
 | `benchmarks/` | benchmark program and model check |
 | `results/` | measured data and environment |
 | `prototype/scheme_v2.py` | small Python executable spec (correctness only, not for timing) |
-| `simulation/` | OMNeT++ bonus (not started) |
+| `simulation/` | OMNeT++ 6 bonus: vehicles, RSUs, TA and 5 attacker types, all using the real library; results in `results/simulation/` |
 | `PROJECT_BRIEF.md`, `Implementation_Plan.md`, `Progress.md`, `Notes.md` | project management |
 
 ## Build, test, benchmark
@@ -72,7 +72,7 @@ Details and caveats: [`results/README.md`](results/README.md), [`docs/performanc
 
 ## Status
 
-See [`Progress.md`](Progress.md). Done: audit, v2 specification, implementation, tests, benchmarks, performance analysis. Next: security analysis, comparison with published schemes, report, presentation.
+See [`Progress.md`](Progress.md). Done: audit, v2 specification, implementation, tests, benchmarks, performance analysis, security analysis, OMNeT++ simulation. Next: comparison with published schemes, report, presentation.
 
 ## License
 

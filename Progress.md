@@ -10,14 +10,21 @@ Update this file at the end of every work session: what was done, what is next, 
 | 1 | Audit + corrected scheme (deliverables 1–3) | ✅ done (v2 accepted with default parameters) |
 | 2 | C++/OpenSSL implementation + tests (7) | ✅ done: 62 checks pass |
 | 3 | Benchmarks (8) | ✅ done |
-| 4 | Security + performance docs, comparison (4–6) | 🟨 performance done; security analysis + comparison next |
+| 4 | Security + performance docs, comparison (4–6) | 🟨 performance + security done; comparison with published schemes next |
 | 5 | Report (9) | ⬜ not started |
 | 6 | Presentation (10) | ⬜ not started |
-| 7 | OMNeT++ bonus | ⛔ dropped (2-day deadline) |
+| 7 | OMNeT++ bonus | ✅ done (plain OMNeT++ 6.5, no Veins/SUMO) |
 
 Legend: ⬜ not started · 🟨 in progress · ✅ done · ⛔ blocked
 
 ## Log
+
+### 2026-12-03 (session 5)
+- OMNeT++ 6.5.0 installed in `~/tools/omnetpp-6.5.0`. Wrote `simulation/`: Authority (RA + TA), RSU, Vehicle, Medium; every crypto operation uses the real library. Small library addition: `Verifier::expand()` and `has_tag()` (tests still 62/62).
+- Ran Attacks (3 runs), Density and DensitySlowObu (20 runs each). Results and charts in `results/simulation/`.
+- Results: forged 0/38,801 accepted; modified 0/9,839; replayed 18% accepted (receivers that never got the original); Sybil next-epoch beacons 5% accepted, exactly the 1 s grace in a 20 s epoch; 3/3 insiders traced, judged, revoked; the last car got the CRL 16–17 s after the report (RSU coverage 60%). Desktop CPU ≤ 3.3% at 200 cars; a 30× slower CPU saturates at 200 cars, where batching helps.
+- Corrected two claims in the security analysis draft that the data contradicted (Sybil "0%", replays "only out of range"); filled all [S: …] citations with measured values. Added performance-analysis §7.
+- Fixed `run_all.sh` (OMNeT++ `setenv` fails under `set -u`; uses the OMNeT++ venv for matplotlib).
 
 ### 2026-12-03 (session 4)
 - Constraints: team of 2, **2 days left**, presenters know up to ZKPs. Decision: drop OMNeT++; prioritise understanding (presentation 30%).
@@ -42,7 +49,7 @@ Legend: ⬜ not started · 🟨 in progress · ✅ done · ⛔ blocked
 - Created `Implementation_Plan.md`, `Progress.md`, `Notes.md`.
 
 ## Next up (2-day plan)
-- **Day 1:** security analysis → comparison table (verified papers only) → full report (11 sections). Team: read the study guide, run the demo, flag anything unclear.
+- **Day 1:** ~~security analysis~~ ✅ → comparison table (verified papers only) → full report (11 sections). Team: read the study guide, run the demo, flag anything unclear.
 - **Day 2 morning:** slides with speaker notes, split between 2 presenters. **Afternoon:** fixes, 2 rehearsals, Q&A drill.
 
 ## Blocked

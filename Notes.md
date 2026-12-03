@@ -55,7 +55,7 @@ See `docs/scheme.md` §5: full beacon 175 B, cached 77 B (4-byte tag), average 8
 
 - [x] **Team of 2, deadline in 2 days (from 2026-12-03).** Presenters know the course material up to ZKPs; the study guide (`docs/study-guide.md`) builds the scheme from Schnorr/ZKP + Diffie–Hellman.
 - [ ] Report format: PDF from Markdown, Word or LaTeX?
-- [x] OMNeT++ bonus: **dropped** (setup risk too high for a 2-day deadline). Mention as future work.
+- [x] OMNeT++ bonus: first dropped, then done after all in plain OMNeT++ 6.5 without Veins/SUMO (2026-12-03, session 5). Results in `results/simulation/`.
 - [x] v2 accepted (2026-12-03) with defaults: RA entity, L = 300 s, Δt = 1 s, 8-byte timestamp, 288 pseudonyms/day.
 - [ ] Do other groups also do VANETs?
 

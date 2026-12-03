@@ -286,6 +286,9 @@ class Verifier {
   bool install_crl(const Crl& crl);
   void clear_caches();
   void clear_replay_cache() { seen_.clear(); }
+  bool has_tag(const Tag& t) const { return pk_cache_.count(t) != 0; }
+  // Rebuild the full beacon from a cached-mode one (nullopt if tag unknown).
+  std::optional<Beacon> expand(const CachedBeacon& cb) const;
   size_t pk_cache_size() const { return pk_cache_.size(); }
 
   // Building blocks, public for benchmarks.

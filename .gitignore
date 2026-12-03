@@ -8,3 +8,7 @@ __pycache__/
 simulation/**/out/
 simulation/**/results/*.vec
 simulation/**/results/*.sca
+simulation/cppa_sim
+simulation/Makefile
+simulation/results/
+simulation/.qtenvrc

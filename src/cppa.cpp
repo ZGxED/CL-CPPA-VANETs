@@ -706,15 +706,20 @@ Result Verifier::verify(const Beacon& b, uint64_t now) {
 }
 
 Result Verifier::verify_cached(const CachedBeacon& cb, uint64_t now) {
+  auto b = expand(cb);
+  return b ? verify(*b, now) : Result::UnknownTag;
+}
+
+std::optional<Beacon> Verifier::expand(const CachedBeacon& cb) const {
   auto it = pk_cache_.find(cb.tag);
-  if (it == pk_cache_.end()) return Result::UnknownTag;
+  if (it == pk_cache_.end()) return std::nullopt;
   Beacon b;
   b.m = cb.m;
   b.pid = it->second.pid;
   b.K = cb.K;
   b.sigma = cb.sigma;
   b.t = cb.t;
-  return verify(b, now);
+  return b;
 }
 
 bool Verifier::batch_equation(const std::vector<const Beacon*>& bs, bool msm) {

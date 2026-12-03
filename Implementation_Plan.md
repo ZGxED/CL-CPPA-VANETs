@@ -78,7 +78,7 @@ CMakeLists.txt
 
 ## Phase 4: Analysis documents (Documentation)
 
-- [ ] `docs/security-analysis.md`
+- [x] `docs/security-analysis.md`
   - Attacker model: outside attacker (Dolev–Yao on the radio channel), inside malicious vehicle, colluding vehicles, honest-but-curious RSU, malicious TA (Type II), Type I key-replacement adversary.
   - Assumptions: ECDLP/CDH on P-256, ROM, TPD integrity, loose time sync, secure issuance channel.
   - One subsection per official requirement (all 8): mechanism → why it holds → what breaks it.
@@ -117,11 +117,13 @@ CMakeLists.txt
 
 ## Phase 7: OMNeT++ bonus
 
-- [ ] OMNeT++ 6 + INET + Veins + SUMO install (WSL works; GUI needs WSLg).
-- [ ] Modules: `TA`, `RSU`, `Vehicle` with `SecurityLayer` that calls the Phase 2 library (or uses the measured delays via `scheduleAt`).
-- [ ] Scenario: grid or real-map SUMO road, 20–200 vehicles, 10 Hz beacons.
-- [ ] Metrics: end-to-end delay, packet delivery ratio, verification queue length, loss vs density, bytes/beacon, single vs batch; same run with ECDSA baseline.
-- [ ] Plots to `results/`, one report subsection, one slide.
+Done in plain OMNeT++ 6.5 (no INET/Veins/SUMO, to keep setup risk low). See `simulation/README.md`.
+
+- [x] Modules `Authority` (RA + TA), `Rsu`, `Vehicle`, `Medium`; every signature, verification, trace, judge check and CRL uses the Phase 2 library; CPU cost from the measured medians.
+- [x] Scenarios: Demo (GUI), Attacks (5 attacker types), Density 20–200 cars single vs batch, DensitySlowObu (30× slower CPU, assumption).
+- [x] Metrics: verifier decision per beacon kind, CPU load, end-to-end delay, queue length, bytes/beacon, CRL latency.
+- [x] Results and charts in `results/simulation/`; cited in security-analysis.md and performance-analysis.md §7.
+- [ ] Not done: ECDSA baseline run, MAC contention (Veins), SUMO mobility. One report subsection and one slide still to write.
 
 ---
 

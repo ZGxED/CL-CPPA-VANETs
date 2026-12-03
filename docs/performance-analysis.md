@@ -71,7 +71,7 @@ Measured cost of one cached verification is 54.6 µs, so one core verifies about
 | 100 | 1,000 | 55 ms (5.5%) | 37 ms |
 | 200 | 2,000 | 109 ms (10.9%) | 74 ms |
 
-At an epoch boundary every neighbour switches pseudonym at once, so the first beacon from each costs 115.7 µs: 100 neighbours means a one-off burst of about 11.6 ms. Measuring that burst inside a network simulation is planned for the OMNeT++ bonus.
+At an epoch boundary every neighbour switches pseudonym at once, so the first beacon from each costs 115.7 µs: 100 neighbours means a one-off burst of about 11.6 ms. Section 7 shows the load inside a network simulation.
 
 ### Load on the TA
 
@@ -127,9 +127,27 @@ Sizes are exact: they are the lengths of the serialized messages and are checked
 
 **Published schemes:** to do. Planned approach: take each paper's own operation counts (pairings, scalar multiplications, hashes), apply one common cost table, and compare features (verifiable tracing, protection against framing, Sybil cap, batch verification). Only papers that have actually been read will be included (see `Notes.md` §6).
 
-## 7. Limitations of these numbers
+## 7. Network simulation (OMNeT++)
+
+The OMNeT++ model in `simulation/` runs the real library inside a network: every beacon is signed and verified by `src/`, and each receiver's CPU is a queue with the measured service times above. Full results: [`results/simulation/summary.md`](../results/simulation/summary.md); charts `density.png` and `densityslowobu.png` in the same folder. Setup: 2 km circular road, 4 lanes, 300 m radio range, 10 Hz beacons, a full beacon every 10, 20 s runs, 2 repetitions.
+
+| Vehicles | CPU mean (single / batch) | Mean delay (single / batch) | Worst delay (single / batch) |
+|---|---|---|---|
+| 50 | 0.72% / 0.60% | 0.26 / 4.3 ms | 0.50 / 5.8 ms |
+| 200 | 2.94% / 2.25% | 0.26 / 3.5 ms | 0.62 / 6.5 ms |
+| 200, CPU 30× slower (assumption) | 88.1% / 67.2% | 15.6 / 11.0 ms | 268 / 170 ms |
+
+What this shows:
+- **On a desktop-class CPU verification is not the bottleneck:** at most 3.3% of a core at 200 cars. It is lower than the table in §3 because with 300 m range a car hears only part of the road (about 60 of 200 cars).
+- **Batch verification saves 11–23% CPU (more with more cars) but adds 3–4.5 ms delay**, because the receiver waits up to 5 ms to fill a batch. It is worth it only when the CPU is close to saturation: with a 30× slower CPU at 200 cars, single verification peaks at 99% load with a queue of 168 beacons, and batching lowers the worst delay from 268 ms to 170 ms.
+- **Bytes per beacon on the air: 150.8 B** (64 B payload + 86.8 B average overhead), exactly the value from §5.
+- **Cached mode costs 3.4–3.8% of honest beacons:** a cached beacon whose full beacon the receiver has not received yet (car just came into range, or the full beacon was lost) cannot be verified and is dropped ("unknown tag"). Sending a full beacon more often trades bytes for fewer drops.
+
+Simplifications: no MAC contention or collisions (the loss model only depends on distance), straight-line mobility, and the 30× slowdown is an assumption, not a measurement.
+
+## 8. Limitations of these numbers
 
 - Desktop CPU under WSL2; on-board units are slower (not measured).
 - Single-threaded; batch verification also parallelises across cores, which this analysis does not use.
 - Multi-scalar batch verification depends on a deprecated OpenSSL function.
-- Network effects (channel load, packet loss, queueing) are outside these micro-benchmarks; they are for the OMNeT++ simulation.
+- Network effects are covered only partly by the simulation (§7): queueing and distance-based loss, but no channel contention.
