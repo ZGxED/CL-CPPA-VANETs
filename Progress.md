@@ -6,11 +6,11 @@ Update this file at the end of every work session: what was done, what is next, 
 
 | Phase | Area | Status |
 |---|---|---|
-| 0 | Repo cleanup | ⬜ not started |
-| 1 | Audit + corrected scheme (deliverables 1–3) | 🟨 written; **waiting for group review** |
-| 2 | C++/OpenSSL implementation + tests (7) | ⬜ not started (Python prototype exists) |
-| 3 | Benchmarks (8) | ⬜ not started |
-| 4 | Security + performance docs, comparison (4–6) | ⬜ not started |
+| 0 | Repo cleanup | ✅ done |
+| 1 | Audit + corrected scheme (deliverables 1–3) | ✅ done (v2 accepted with default parameters) |
+| 2 | C++/OpenSSL implementation + tests (7) | ✅ done: 62 checks pass |
+| 3 | Benchmarks (8) | ✅ done |
+| 4 | Security + performance docs, comparison (4–6) | 🟨 performance done; security analysis + comparison next |
 | 5 | Report (9) | ⬜ not started |
 | 6 | Presentation (10) | ⬜ not started |
 | 7 | OMNeT++ bonus | ⬜ not started |
@@ -18,6 +18,14 @@ Update this file at the end of every work session: what was done, what is next, 
 Legend: ⬜ not started · 🟨 in progress · ✅ done · ⛔ blocked
 
 ## Log
+
+### 2026-12-03 (session 3)
+- User accepted v2 with default parameters (separate RA, L = 300 s, Δt = 1 s, 8-byte timestamp) and asked to start and push.
+- Phase 0: removed `:Zone.Identifier` files, renamed `requirementsProject.md` → `requirements_old.md`, added `.gitignore`. Work is on branch `v2`.
+- Phase 2: C++17/OpenSSL 3 library `src/cppa.{hpp,cpp}` (RA, TA, Vehicle, Verifier, judge; real ECDSA for regSig and CRL). `tests/test_cppa.cpp`: 62 checks (PASS / DEMO / LIMITATION), 0 failed.
+- Phase 3: `benchmarks/bench_cppa.cpp` + `benchmarks/analyze.py`; results in `results/`. Fixed a benchmark bug before publishing numbers (warm-up created duplicate issuance requests → refused → undefined read; "install" showed 0.03 µs).
+- Findings from measurement: cached verify 54.6 µs ≈ one ECDSA verify; sign online 1.3 µs; **80-bit mult costs the same as a full one in OpenSSL**, so the textbook batch is slower than single verification; multi-scalar batch saves 33–35%. Operation-count model matches measurements within 4%.
+- Wrote `docs/performance-analysis.md`, `results/README.md`, `benchmarks/README.md`; rewrote `README.md` for v2.
 
 ### 2026-12-03 (session 2)
 - Saved the brief as `PROJECT_BRIEF.md` with the agreed changes (reference file note, comparison and test-suite deliverables, OpenSSL only, issuance channel, review checkpoint).
@@ -30,10 +38,9 @@ Legend: ⬜ not started · 🟨 in progress · ✅ done · ⛔ blocked
 - Created `Implementation_Plan.md`, `Progress.md`, `Notes.md`.
 
 ## Next up
-1. **Group reviews `docs/audit.md` and `docs/scheme.md`** (especially: adding the RA, epoch-bound pseudonyms, 8-byte timestamp).
-2. Answer the open questions in Notes.md §5.
-3. Phase 0 cleanup, then update README to v2.
-4. Phase 2: C++/OpenSSL implementation.
+1. `docs/security-analysis.md`: attacker model, assumptions, 12 attacks, Type I/II proof sketch, limitations (Phase 4).
+2. Literature: find and read 4–5 published CPPA schemes for the comparison table; check the novelty claims (Notes.md §6).
+3. Report (Phase 5), then slides (Phase 6).
 
 ## Blocked
-- Phase 2 onwards waits for the v2 review (message format must be frozen first).
+- Nothing. Still open: deadline, group, report format, OMNeT++ decision (Notes.md §5).

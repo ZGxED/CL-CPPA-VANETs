@@ -56,8 +56,7 @@ See `docs/scheme.md` §5: full beacon 175 B, cached 77 B (4-byte tag), average 8
 - [ ] Deadline for report and presentation? Group size and members?
 - [ ] Report format: PDF from Markdown, Word or LaTeX?
 - [ ] Is the OMNeT++ bonus worth it before the deadline?
-- [ ] Group review of v2: OK with adding the RA entity (needed for anti-framing)?
-- [ ] Parameters: L = 300 s? Δt = 1 s? Preload 24 h of pseudonyms (288)?
+- [x] v2 accepted (2026-12-03) with defaults: RA entity, L = 300 s, Δt = 1 s, 8-byte timestamp, 288 pseudonyms/day.
 - [ ] Do other groups also do VANETs?
 
 ## 6. References to verify (do NOT cite before opening each one)
@@ -79,7 +78,14 @@ Listed from memory; titles, years and venues must be checked against the real pa
 - TODO: 2–3 recent (2019–2025) pairing-free **certificateless** CPPA papers for the comparison table, ideally one later shown vulnerable to key replacement.
 - TODO: search whether epoch-bound one-per-epoch pseudonyms and DLEQ-verifiable tracing already appear in VANET CPPA papers; adjust the contribution claims accordingly.
 
-## 7. Scratch
+## 7. Measurement findings (2026-12-03)
+
+- OpenSSL 3.0 P-256: fixed-base mult 6.2 µs vs variable-base 36.2 µs; an 80-bit mult costs the same as a full one (constant-time ladder). So the small-exponent batch test only pays off as one multi-scalar multiplication (`EC_POINTs_mul`, deprecated): −35% at n = 100. The textbook form is about 60% *slower* than single verification. Good material for the report: an assumption from the literature that fails on a real library.
+- Cached verify (54.6 µs) ≈ ECDSA verify (55.4 µs); online sign 1.3 µs vs ECDSA sign 20.2 µs.
+- Point decompression is 18% of verification cost.
+- Operation-count model predicts measured times within 4% for all EC-dominated operations.
+
+## 8. Scratch
 
 - Batch failure search: binary splitting costs about 2·b·log₂(n) extra batches for b bad signatures.
 - Multi-scalar multiplication (Straus/Pippenger) would make batch verify much cheaper than (n+1) Tm; OpenSSL 3 still has `EC_POINTs_mul` (deprecated). Worth measuring.

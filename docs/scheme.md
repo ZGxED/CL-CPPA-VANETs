@@ -184,7 +184,7 @@ The arguments built on these are **informal**. A game-based proof for Type I adv
 
 ## 7. Operation counts
 
-$T_m$: P-256 scalar multiplication · $T_s$: 80-bit scalar multiplication · $T_a$: point addition · $T_h$: hash · $T_{sig}, T_{ver}$: ECDSA sign/verify. Modular arithmetic mod $q$ is listed but expected to be negligible. **All times will be measured** with OpenSSL (Phase 3); this table only counts operations.
+$T_m$: P-256 scalar multiplication · $T_s$: 80-bit scalar multiplication · $T_a$: point addition · $T_h$: hash · $T_{sig}, T_{ver}$: ECDSA sign/verify. Modular arithmetic mod $q$ is listed but expected to be negligible. This table only counts operations. Measured times, and a check that these counts predict them, are in [`performance-analysis.md`](performance-analysis.md). Note: with OpenSSL, $T_s \approx T_m$ (constant-time multiplication), so the batch formula below is only faster than single verification when computed as one multi-scalar multiplication.
 
 | Operation | Entity | Count |
 |---|---|---|

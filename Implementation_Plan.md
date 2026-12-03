@@ -24,10 +24,10 @@ Grading weights (from the course PDF): Documentation 40%, Presentation 30%, Idea
 
 ## Phase 0: Repo cleanup (Documentation)
 
-- [ ] Delete committed Windows artifacts: `*:Zone.Identifier` (two files).
-- [ ] Keep `MainRequirements.md` + the PDF as the source of truth; delete or rename `requirementsProject.md` to `requirements_old.md` (it is the outdated list).
-- [ ] Add `.gitignore` (build dirs, `__pycache__`, OMNeT++ `out/`, `results/*.csv` raw dumps if large, `*:Zone.Identifier`).
-- [ ] Fix the README's broken formatting (nav links, code blocks of the protocol phases, missing sequence diagram). README becomes a short overview that links into `docs/`.
+- [x] Delete committed Windows artifacts: `*:Zone.Identifier` (two files).
+- [x] Keep `MainRequirements.md` + the PDF as the source of truth; delete or rename `requirementsProject.md` to `requirements_old.md` (it is the outdated list).
+- [x] Add `.gitignore` (build dirs, `__pycache__`, OMNeT++ `out/`, `results/*.csv` raw dumps if large, `*:Zone.Identifier`).
+- [x] Fix the README's broken formatting (nav links, code blocks of the protocol phases, missing sequence diagram). README becomes a short overview that links into `docs/`.
 
 ## Phase 1: Fix the scheme (Idea + Documentation)
 
@@ -44,8 +44,8 @@ Audit in `docs/audit.md` (findings F1–F14), corrected scheme v2 in `docs/schem
 - [x] **Hashes/encoding/validation (F9, F10)**, **issuance channel (F11)**.
 - [x] **PK caching**, corrected sizes 175 B / 77 B (F12).
 - [x] Compliance matrix draft (scheme.md §8).
-- [ ] **Group review of v2** (checkpoint in the brief) → then freeze the message format.
-- [ ] Update README to v2 (after review).
+- [x] **Group review of v2** (checkpoint in the brief) → then freeze the message format.
+- [x] Update README to v2 (after review).
 
 ## Phase 2: Reference implementation (Documentation: "actual calculations")
 
@@ -60,21 +60,21 @@ bench/    bench_cppa.cpp: timings of primitives and protocol operations
 CMakeLists.txt
 ```
 
-- [ ] `Setup()`: P-256 group, master key `s`, `Ppub`.
-- [ ] `TA::Issue(RID, X, regSig)` → `(PID1, PID2, T_exp, d)`; check `regSig`.
-- [ ] `Vehicle`: key-gen `x`, partial-key check `dP == PID1 + h_i·Ppub`, `sk = x + d`, pseudonym pool, nonce counter, precomputed `K` pool.
-- [ ] `Vehicle::Sign(m, t)` → message struct; serialize to exact bytes.
-- [ ] `Verifier::Verify(M)`: cheap checks first (time, expiry, CRL, replay cache), then EC equation; PK cache.
-- [ ] `Verifier::BatchVerify(Ms)`: 80-bit random weights; on failure, binary-split to find the bad ones.
-- [ ] `TA::Trace(PID1, PID2, T_exp)` → RID; `TA::Revoke(RID)` → CRL entries.
-- [ ] **Tests:** happy path; tampered m / t / K / σ / X / PID; expired pseudonym; revoked pseudonym; replay inside Δt; key replacement (swap X) fails; batch with 1 bad among n is detected and located; trace returns the right RID and its DLEQ proof checks. (The Python prototype already has these checks; port them to C++.)
+- [x] `Setup()`: P-256 group, master key `s`, `Ppub`.
+- [x] `TA::Issue(RID, X, regSig)` → `(PID1, PID2, T_exp, d)`; check `regSig`.
+- [x] `Vehicle`: key-gen `x`, partial-key check `dP == PID1 + h_i·Ppub`, `sk = x + d`, pseudonym pool, nonce counter, precomputed `K` pool.
+- [x] `Vehicle::Sign(m, t)` → message struct; serialize to exact bytes.
+- [x] `Verifier::Verify(M)`: cheap checks first (time, expiry, CRL, replay cache), then EC equation; PK cache.
+- [x] `Verifier::BatchVerify(Ms)`: 80-bit random weights; on failure, binary-split to find the bad ones.
+- [x] `TA::Trace(PID1, PID2, T_exp)` → RID; `TA::Revoke(RID)` → CRL entries.
+- [x] **Tests:** happy path; tampered m / t / K / σ / X / PID; expired pseudonym; revoked pseudonym; replay inside Δt; key replacement (swap X) fails; batch with 1 bad among n is detected and located; trace returns the right RID and its DLEQ proof checks. (The Python prototype already has these checks; port them to C++.)
 
 ## Phase 3: Benchmarks (Documentation: performance)
 
-- [ ] Microbenchmarks (≥1000 runs, median + stddev): Tm (scalar mult), Ts (80-bit mult), point add, SHA-256, multi-scalar 2-term, ECDSA-P256 sign/verify (as a baseline).
-- [ ] Protocol ops: issue, sign (online vs offline part), verify (with/without PK cache), batch verify for n = 10, 50, 100, 200.
-- [ ] Record machine (CPU, OS, OpenSSL version) into `results/`.
-- [ ] Script that turns CSV into the tables and two plots (verify time vs n: single vs batch; comparison vs other schemes).
+- [x] Microbenchmarks (≥1000 runs, median + stddev): Tm (scalar mult), Ts (80-bit mult), point add, SHA-256, multi-scalar 2-term, ECDSA-P256 sign/verify (as a baseline).
+- [x] Protocol ops: issue, sign (online vs offline part), verify (with/without PK cache), batch verify for n = 10, 50, 100, 200.
+- [x] Record machine (CPU, OS, OpenSSL version) into `results/`.
+- [x] Script that turns CSV into the tables and two plots (verify time vs n: single vs batch; comparison vs other schemes).
 
 ## Phase 4: Analysis documents (Documentation)
 
@@ -84,7 +84,7 @@ CMakeLists.txt
   - One subsection per official requirement (all 8): mechanism → why it holds → what breaks it.
   - Extra attacks: Sybil, DoS by bogus signatures, collusion, nonce reuse, malicious TA.
   - **Limitations** section (honest): no formal proof, TA is fully trusted for privacy, within-pseudonym linkability, location tracking, CRL growth, TPD assumption.
-- [ ] `docs/performance-analysis.md`
+- [x] `docs/performance-analysis.md` (measured; comparison with published schemes still open)
   - Op-count table per entity (TA / vehicle / verifier) using Tm, Ts, Th.
   - Measured timings from Phase 3.
   - Communication cost: per-field byte table, full vs cached mode, total per authentication session.
