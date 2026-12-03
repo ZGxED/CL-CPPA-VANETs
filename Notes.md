@@ -1,0 +1,87 @@
+# Notes
+
+Working notes: design decisions and their reasons, open questions, things to verify. The plan is in `Implementation_Plan.md`, status in `Progress.md`, the brief in `PROJECT_BRIEF.md`. The full audit is in `docs/audit.md` and the corrected scheme in `docs/scheme.md`.
+
+---
+
+## 1. Is the idea good for the course requirements?
+
+**Yes, as long as the contribution is stated clearly.**
+
+Good:
+- VANETs are explicitly in the course's list of scenarios, and conditional privacy-preserving authentication (CPPA) is exactly the problem the 8 requirements describe.
+- One coherent mechanism covers all 8 requirements, instead of glued-together primitives (the PDF says gluing is not enough).
+- Pairing-free + certificateless is a defensible choice: cheaper than pairings, no certificate management, no key escrow of existing keys.
+
+Risk: **originality (30%)**. Pairing-free certificateless CPPA for VANETs is a crowded research area, and other groups may pick VANETs too.
+
+**Candidate contributions of v2** (the claims must be checked against the literature before we call any of them new; see §6):
+1. **X bound into the partial key**, which blocks public-key replacement (a known technique, but justify it and show the attack it prevents).
+2. **Anti-framing registration signature** through a separate RA: the TA cannot create a pseudonym in a vehicle's name.
+3. **Epoch-bound pseudonyms**: one valid pseudonym per vehicle at any time, enforced by TA policy plus verification, not by the TPD. This gives a Sybil cap and a synchronised pseudonym change.
+4. **Verifiable tracing**: a Chaum–Pedersen proof lets a judge check the TA's tracing result, giving a full evidence chain.
+5. **Hedged precomputed nonces**: signing needs no EC operation online, and a weak RNG or a rolled-back counter alone cannot leak the key.
+6. Engineering: a cached PK (2 Tm verify), batch verification with bad-signature search, a replay cache, cheap checks ordered before EC operations.
+
+Items 2–4 are the strongest "our design" story.
+
+## 2. Audit status (2026-12-03)
+
+- v1 is mathematically correct (algebra + prototype).
+- 14 findings (F1–F14): 2 High (TA framing, replay within Δt), 6 Medium, 3 Low, 3 Doc. All fixed in v2 without changing the core.
+- `prototype/scheme_v2.py`: 20/20 checks pass, including two attack demos (a reused signing nonce leaks sk; a TA reusing r leaks s). Correctness only, not for timing.
+
+## 3. Design decisions
+
+| Decision | Choice | Why | Alternatives |
+|---|---|---|---|
+| Curve | NIST P-256 | 128-bit security, in OpenSSL, used in IEEE 1609.2 | secp256k1; Curve25519 (cofactor 8 complicates the math) |
+| Hash | SHA-256 for masks and tags, SHA-512 mod q for scalars, domain tags | unambiguous; negligible reduction bias | SHA-3 |
+| Signature core | Schnorr | linear → batch verification; simple argument | ECDSA (no clean batching) |
+| Nonce | HMAC-SHA-512(sk, ctr‖ρ) | precomputable; survives RNG failure or counter rollback alone | RFC 6979 (message-dependent, so no precomputation) |
+| Pseudonym validity | global epoch, L = 300 s (proposed) | Sybil cap, no fingerprint, synchronous change | per-vehicle T_exp (v1) |
+| Timestamp | 8 bytes (64-bit µs) | IEEE 1609.2 uses a 64-bit time *(verify)*; µs resolution | 4 bytes → 171/73 B beacons |
+| Anti-framing | regSig under an RA-certified key | TA alone cannot frame | none without a second authority |
+| Tracing proof | Chaum–Pedersen DLEQ | standard, cheap (3 Tm prove, 4 Tm verify) | trust the TA |
+| Issuance channel | TLS 1.3 or service point, bulk | standard; the response is self-checking anyway | ECIES per pseudonym |
+| Implementation | C++17 + OpenSSL 3 (benchmarks), Python prototype (correctness) | real timings; same code for OMNeT++ | Python only (timings meaningless) |
+| Batch weights | 80-bit δ | standard small-exponent test | 128-bit |
+
+## 4. Sizes
+
+See `docs/scheme.md` §5: full beacon 175 B, cached 77 B (4-byte tag), average 86.8 B with a full beacon every 10. Issuance 133 B request / 101 B response per pseudonym. CRL 76 + 8n B. Tracing evidence 131 B.
+
+## 5. Open questions
+
+- [ ] Deadline for report and presentation? Group size and members?
+- [ ] Report format: PDF from Markdown, Word or LaTeX?
+- [ ] Is the OMNeT++ bonus worth it before the deadline?
+- [ ] Group review of v2: OK with adding the RA entity (needed for anti-framing)?
+- [ ] Parameters: L = 300 s? Δt = 1 s? Preload 24 h of pseudonyms (288)?
+- [ ] Do other groups also do VANETs?
+
+## 6. References to verify (do NOT cite before opening each one)
+
+Listed from memory; titles, years and venues must be checked against the real paper.
+
+- Al-Riyami & Paterson, "Certificateless Public Key Cryptography", ASIACRYPT 2003. (CL foundation; check the "binding technique" and trust-level-3 claim used in audit.md)
+- Girault, "Self-Certified Public Keys", EUROCRYPT 1991. (trust levels)
+- Schnorr, "Efficient Signature Generation by Smart Cards", J. Cryptology 1991.
+- Pointcheval & Stern, "Security Arguments for Digital Signatures and Blind Signatures", J. Cryptology 2000. (forking lemma)
+- Chaum & Pedersen, "Wallet Databases with Observers", CRYPTO 1992. (DLEQ proof)
+- Bellare, Garay & Rabin, "Fast Batch Verification for Modular Exponentiation and Digital Signatures", EUROCRYPT 1998.
+- Raya & Hubaux, "Securing Vehicular Ad Hoc Networks", J. Computer Security 2007.
+- Lin, Sun, Ho & Shen, "GSIS", IEEE TVT 2007.
+- Zhang, Lu, Lin, Ho & Shen, "An Efficient Identity-Based Batch Verification Scheme for Vehicular Sensor Networks", IEEE INFOCOM 2008.
+- He, Zeadally, Xu & Huang, "An Efficient Identity-Based CPPA Scheme for VANETs", IEEE TIFS 2015.
+- RFC 6979; IEEE 1609.2; NIST SP 800-186 / SEC 2.
+- Nonce-bias attacks (hidden number problem): Howgrave-Graham & Smart 2001 or Nguyen & Shparlinski 2002/2003.
+- TODO: 2–3 recent (2019–2025) pairing-free **certificateless** CPPA papers for the comparison table, ideally one later shown vulnerable to key replacement.
+- TODO: search whether epoch-bound one-per-epoch pseudonyms and DLEQ-verifiable tracing already appear in VANET CPPA papers; adjust the contribution claims accordingly.
+
+## 7. Scratch
+
+- Batch failure search: binary splitting costs about 2·b·log₂(n) extra batches for b bad signatures.
+- Multi-scalar multiplication (Straus/Pippenger) would make batch verify much cheaper than (n+1) Tm; OpenSSL 3 still has `EC_POINTs_mul` (deprecated). Worth measuring.
+- At an epoch boundary there is a Δt grace, so a vehicle can briefly have 2 valid pseudonyms. Acceptable; mention it.
+- The epoch scheme means all vehicles change pseudonym together: good for unlinkability, but caches for all neighbours are flushed at once (a burst of full beacons and 3 Tm verifications right after the boundary). Measure in OMNeT++.

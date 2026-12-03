@@ -1,0 +1,10 @@
+# Windows download markers (WSL)
+*:Zone.Identifier
+# Build output
+build/
+__pycache__/
+*.pyc
+# OMNeT++
+simulation/**/out/
+simulation/**/results/*.vec
+simulation/**/results/*.sca
