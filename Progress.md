@@ -13,11 +13,15 @@ Update this file at the end of every work session: what was done, what is next, 
 | 4 | Security + performance docs, comparison (4–6) | 🟨 performance done; security analysis + comparison next |
 | 5 | Report (9) | ⬜ not started |
 | 6 | Presentation (10) | ⬜ not started |
-| 7 | OMNeT++ bonus | ⬜ not started |
+| 7 | OMNeT++ bonus | ⛔ dropped (2-day deadline) |
 
 Legend: ⬜ not started · 🟨 in progress · ✅ done · ⛔ blocked
 
 ## Log
+
+### 2026-12-03 (session 4)
+- Constraints: team of 2, **2 days left**, presenters know up to ZKPs. Decision: drop OMNeT++; prioritise understanding (presentation 30%).
+- Wrote `docs/study-guide.md`: builds the scheme from Schnorr ZKP + Fiat–Shamir + Diffie–Hellman; requirement table; limitations; 15 likely professor questions with answers; glossary.
 
 ### 2026-12-03 (session 3)
 - User accepted v2 with default parameters (separate RA, L = 300 s, Δt = 1 s, 8-byte timestamp) and asked to start and push.
@@ -37,10 +41,9 @@ Legend: ⬜ not started · 🟨 in progress · ✅ done · ⛔ blocked
 - Reviewed the repo against the course PDF; checked v1 math numerically.
 - Created `Implementation_Plan.md`, `Progress.md`, `Notes.md`.
 
-## Next up
-1. `docs/security-analysis.md`: attacker model, assumptions, 12 attacks, Type I/II proof sketch, limitations (Phase 4).
-2. Literature: find and read 4–5 published CPPA schemes for the comparison table; check the novelty claims (Notes.md §6).
-3. Report (Phase 5), then slides (Phase 6).
+## Next up (2-day plan)
+- **Day 1:** security analysis → comparison table (verified papers only) → full report (11 sections). Team: read the study guide, run the demo, flag anything unclear.
+- **Day 2 morning:** slides with speaker notes, split between 2 presenters. **Afternoon:** fixes, 2 rehearsals, Q&A drill.
 
 ## Blocked
 - Nothing. Still open: deadline, group, report format, OMNeT++ decision (Notes.md §5).
