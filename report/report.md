@@ -1,10 +1,17 @@
 ---
 title: "CL-CPPA: A Certificateless, Pairing-Free Conditional Privacy-Preserving Authentication Scheme for Vehicular Ad Hoc Networks"
 subtitle: "Introduction to Cryptography, Course Project Report"
-author: "[Student name 1], [Student name 2]"
 date: "December 2026"
 ---
 
+**Arab Academy for Science, Technology and Maritime Transport (AASTMT)**
+
+| Student | ID |
+|---|---|
+| Mohamed Ahmed Saeed Ahmed | 241005449 |
+| Abdullah Zain Ali Eldawy | 241012613 |
+
+**Group:** 5CY3  
 **Course instructor:** Dr. Mahmoud Ahmed Shawky
 
 **Abstract.** Vehicles broadcast safety beacons ten times per second. Receivers must be sure that each beacon comes from a registered vehicle and was not altered, yet nobody except an authority should learn which vehicle sent it. We propose CL-CPPA, a conditional privacy-preserving authentication scheme built only from Schnorr signatures, hashed ElGamal and a Chaum–Pedersen proof on the NIST P-256 curve. It is certificateless (no certificates, and the authority cannot sign for a vehicle) and pairing-free. Beyond existing certificateless schemes it adds one pseudonym per vehicle per epoch (a Sybil cap that does not rely on trusted hardware), tracing that a judge can verify, registration signatures that stop the authority from framing a vehicle, and a signed revocation list. A C++/OpenSSL implementation signs a beacon in 1.3 µs online and verifies it in 54.6 µs, about the cost of one ECDSA verification, with 77–175 bytes of overhead at 128-bit security. 62 automated tests and an OMNeT++ network simulation with five attacker types confirm the security claims and show the remaining limits.
