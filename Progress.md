@@ -11,7 +11,7 @@ Update this file at the end of every work session: what was done, what is next, 
 | 2 | C++/OpenSSL implementation + tests (7) | ✅ done: 62 checks pass |
 | 3 | Benchmarks (8) | ✅ done |
 | 4 | Security + performance docs, comparison (4–6) | ✅ done (comparison with 3 papers read in full) |
-| 5 | Report (9) | ⬜ not started |
+| 5 | Report (9) | 🟨 first full draft (`report/report.md` → `report.docx`); names and team review pending |
 | 6 | Presentation (10) | ⬜ not started |
 | 7 | OMNeT++ bonus | ✅ done (plain OMNeT++ 6.5, no Veins/SUMO) |
 
@@ -23,6 +23,7 @@ Legend: ⬜ not started · 🟨 in progress · ✅ done · ⛔ blocked
 - Comparison with published schemes (performance-analysis §6): PCPA 2018, Li et al. 2019, Li et al. 2025, read in full; operation counts, sizes and a feature table. He 2015 and Zhang 2008 could not be accessed and are left out.
 - Contribution statement written (§6). References split into checked / metadata-only / to verify in Notes.md §6.
 - Study guide extended (simulation, revocation, beacon fields, self-check, Q16–Q20).
+- Report: full draft of all 11 sections in `report/report.md`, built to Word with `pandoc report.md -o report.docx --resource-path=.:.. --toc` (no LaTeX installed). References verified (Notes.md §6).
 
 ### 2026-12-03 (session 5)
 - OMNeT++ 6.5.0 installed in `~/tools/omnetpp-6.5.0`. Wrote `simulation/`: Authority (RA + TA), RSU, Vehicle, Medium; every crypto operation uses the real library. Small library addition: `Verifier::expand()` and `has_tag()` (tests still 62/62).

@@ -28,6 +28,7 @@ Full specification: [`docs/scheme.md`](docs/scheme.md). Why v1 had to change: [`
 
 | Path | Content |
 |---|---|
+| `report/` | final report: `report.md` (source) and `report.docx` |
 | `docs/scheme.md` | v2 specification: entities, notation, all phases, message formats, operation counts, requirement mapping |
 | `docs/audit.md` | audit of v1: what was verified, 14 findings and their fixes |
 | `docs/performance-analysis.md` | computational and communication cost, measured |
