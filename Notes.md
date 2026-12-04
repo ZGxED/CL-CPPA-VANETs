@@ -59,7 +59,19 @@ See `docs/scheme.md` §5: full beacon 175 B, cached 77 B (4-byte tag), average 8
 - [x] v2 accepted (2026-12-03) with defaults: RA entity, L = 300 s, Δt = 1 s, 8-byte timestamp, 288 pseudonyms/day.
 - [ ] Do other groups also do VANETs?
 
-## 6. References to verify (do NOT cite before opening each one)
+## 6. References
+
+### Checked (full text read, 2026-12-04)
+- Y. Ming, X. Shen, "PCPA: A Practical Certificateless Conditional Privacy Preserving Authentication Scheme for Vehicular Ad Hoc Networks", Sensors 18(5):1573, 2018, doi:10.3390/s18051573. Note: its text says 195 B but its own sum and Table 5 give 128 B.
+- K. Li, M. H. Au, W. H. Ho, Y. L. Wang, "An Efficient Conditional Privacy-Preserving Authentication Scheme for Vehicular Ad Hoc Networks Using Online/Offline Certificateless Aggregate Signature", ML4CS 2019, Springer LNCS, doi:10.1007/978-3-030-31919-9_4 (accepted manuscript from the PolyU repository).
+- H. Li, C. Shen, H. Huang, C. Wu, "A certificateless aggregate signature scheme for VANETs with privacy protection properties", PLOS ONE 20(2):e0317047, 2025, doi:10.1371/journal.pone.0317047. Shows Cahyadi et al. 2022 is broken by public-key replacement and a malicious KGC.
+
+### Metadata checked, full text NOT read (cite only for what the abstract says)
+- D. He, S. Zeadally, B. Xu, X. Huang, IEEE TIFS 10(12):2681–2691, 2015, doi:10.1109/TIFS.2015.2473820 (abstract: pairing-free identity-based CPPA).
+- C. Zhang, R. Lu, X. Lin, P.-H. Ho, X. Shen, IEEE INFOCOM 2008, pp. 246–250 (identity-based batch verification; pages as cited in Li et al. 2019).
+- E. F. Cahyadi et al., Int. J. Distributed Sensor Networks 18(5), 2022 (as cited by Li et al. 2025; not opened).
+
+### Still to verify (do NOT cite before opening each one)
 
 Listed from memory; titles, years and venues must be checked against the real paper.
 
@@ -75,7 +87,7 @@ Listed from memory; titles, years and venues must be checked against the real pa
 - He, Zeadally, Xu & Huang, "An Efficient Identity-Based CPPA Scheme for VANETs", IEEE TIFS 2015.
 - RFC 6979; IEEE 1609.2; NIST SP 800-186 / SEC 2.
 - Nonce-bias attacks (hidden number problem): Howgrave-Graham & Smart 2001 or Nguyen & Shparlinski 2002/2003.
-- TODO: 2–3 recent (2019–2025) pairing-free **certificateless** CPPA papers for the comparison table, ideally one later shown vulnerable to key replacement.
+- [x] Recent certificateless CPPA papers for the comparison: PCPA 2018, Li et al. 2019, Li et al. 2025 (above).
 - TODO: search whether epoch-bound one-per-epoch pseudonyms and DLEQ-verifiable tracing already appear in VANET CPPA papers; adjust the contribution claims accordingly.
 
 ## 7. Measurement findings (2026-12-03)

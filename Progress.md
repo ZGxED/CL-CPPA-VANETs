@@ -10,7 +10,7 @@ Update this file at the end of every work session: what was done, what is next, 
 | 1 | Audit + corrected scheme (deliverables 1–3) | ✅ done (v2 accepted with default parameters) |
 | 2 | C++/OpenSSL implementation + tests (7) | ✅ done: 62 checks pass |
 | 3 | Benchmarks (8) | ✅ done |
-| 4 | Security + performance docs, comparison (4–6) | 🟨 performance + security done; comparison with published schemes next |
+| 4 | Security + performance docs, comparison (4–6) | ✅ done (comparison with 3 papers read in full) |
 | 5 | Report (9) | ⬜ not started |
 | 6 | Presentation (10) | ⬜ not started |
 | 7 | OMNeT++ bonus | ✅ done (plain OMNeT++ 6.5, no Veins/SUMO) |
@@ -18,6 +18,11 @@ Update this file at the end of every work session: what was done, what is next, 
 Legend: ⬜ not started · 🟨 in progress · ✅ done · ⛔ blocked
 
 ## Log
+
+### 2026-12-04 (session 6)
+- Comparison with published schemes (performance-analysis §6): PCPA 2018, Li et al. 2019, Li et al. 2025, read in full; operation counts, sizes and a feature table. He 2015 and Zhang 2008 could not be accessed and are left out.
+- Contribution statement written (§6). References split into checked / metadata-only / to verify in Notes.md §6.
+- Study guide extended (simulation, revocation, beacon fields, self-check, Q16–Q20).
 
 ### 2026-12-03 (session 5)
 - OMNeT++ 6.5.0 installed in `~/tools/omnetpp-6.5.0`. Wrote `simulation/`: Authority (RA + TA), RSU, Vehicle, Medium; every crypto operation uses the real library. Small library addition: `Verifier::expand()` and `has_tag()` (tests still 62/62).
@@ -49,7 +54,7 @@ Legend: ⬜ not started · 🟨 in progress · ✅ done · ⛔ blocked
 - Created `Implementation_Plan.md`, `Progress.md`, `Notes.md`.
 
 ## Next up (2-day plan)
-- **Day 1:** ~~security analysis~~ ✅ → comparison table (verified papers only) → full report (11 sections). Team: read the study guide, run the demo, flag anything unclear.
+- **Day 1:** ~~security analysis~~ ✅ → ~~comparison table~~ ✅ (verified papers only) → full report (11 sections). Team: read the study guide, run the demo, flag anything unclear.
 - **Day 2 morning:** slides with speaker notes, split between 2 presenters. **Afternoon:** fixes, 2 rehearsals, Q&A drill.
 
 ## Blocked

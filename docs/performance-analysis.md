@@ -125,7 +125,58 @@ Sizes are exact: they are the lengths of the serialized messages and are checked
 
 **Measured baseline on the same machine.** The usual standardised alternative (IEEE 1609.2-style ECDSA with pseudonym certificates) verifies a message with one ECDSA verification (55.4 µs), plus a second one for the certificate unless the certificate is cached. CL-CPPA's cached verification (54.6 µs) costs about the same as one ECDSA verification, with no certificate to send or check. Signing online is 1.3 µs against 20.2 µs.
 
-**Published schemes:** to do. Planned approach: take each paper's own operation counts (pairings, scalar multiplications, hashes), apply one common cost table, and compare features (verifiable tracing, protection against framing, Sybil cap, batch verification). Only papers that have actually been read will be included (see `Notes.md` §6).
+**Published schemes.** Only papers we read in full are included; every count below is copied from the paper's own tables. Papers we could not access (He et al. 2015, Zhang et al. 2008) are left out rather than quoted second-hand.
+
+| | Scheme | Type |
+|---|---|---|
+| [PCPA] | Y. Ming, X. Shen, "PCPA: A Practical Certificateless Conditional Privacy Preserving Authentication Scheme for Vehicular Ad Hoc Networks", *Sensors* 18(5):1573, 2018 | certificateless, pairing-free |
+| [LAHW19] | K. Li, M. H. Au, W. H. Ho, Y. L. Wang, "An Efficient Conditional Privacy-Preserving Authentication Scheme for VANETs Using Online/Offline Certificateless Aggregate Signature", ML4CS 2019, Springer LNCS, doi:10.1007/978-3-030-31919-9_4 | certificateless, pairing-free, aggregate |
+| [LSHW25] | H. Li, C. Shen, H. Huang, C. Wu, "A certificateless aggregate signature scheme for VANETs with privacy protection properties", *PLOS ONE* 20(2):e0317047, 2025 | certificateless, pairing-based, aggregate |
+
+**Computation (operation counts as each paper states them).** $T_m$: scalar multiplication, $T_a$: point addition, $T_{bp}$: pairing, $T_h$: hash.
+
+| Scheme | Sign | Verify one | Verify n | Platform of the paper's timings |
+|---|---|---|---|---|
+| [PCPA] | $1T_m$ (0.83 ms) | $4T_m$ (3.32 ms) | $4nT_m$ (no batch algorithm) | MIRACL, i5-4590, 80-bit security |
+| [LAHW19] | $T_m + T_h$ (0.44 ms; $T_m$ can be done offline) | $3T_m + 3T_a + 2T_h$ (1.33 ms) | $(n+2)T_m + 3nT_a + 2nT_h$ | unit costs taken from He et al. 2015, 80-bit |
+| [LSHW25] | $3T_m + 2T_a$ (0.73 ms) | $2T_m + T_a + 3T_{bp}$ (10.2 ms) | $2nT_m + nT_a + 3T_{bp}$ (aggregate) | MIRACL figures from another paper, 80-bit |
+| **CL-CPPA v2** | online: $T_h$ only (**1.3 µs**); offline $1T_m$ | $1T_{mm}$ ≈ $2T_m$ cached (**54.6 µs**), $+1T_m$ first beacon (115.7 µs) | one multi-scalar mult. of $2n+1$ terms (**37.2 µs** per beacon, n = 100) | **measured**, OpenSSL 3, i7-13650HX, **128-bit** (P-256) |
+
+How to read this table fairly:
+- The papers' millisecond values come from different machines and from an 80-bit security level (160-bit curves); ours are measured at 128-bit security. Only the **operation counts** are directly comparable.
+- In counts, CL-CPPA is the cheapest to sign online (no elliptic-curve operation, like [LAHW19] with precomputation) and the cheapest to verify of the schemes in this table when the key is cached (one double multiplication). [PCPA] needs 4 multiplications per verification and has no batch mode. [LSHW25] needs 3 pairings, which in that paper's own unit costs is about 13× a scalar multiplication each.
+- Batch counts in the papers assume small-exponent multiplications are cheap. §4 shows this does not hold in OpenSSL; we report the measured multi-scalar result instead.
+
+**Communication (per message, without the traffic payload unless noted).**
+
+| Scheme | Overhead | Security level |
+|---|---|---|
+| [PCPA] | 128 B (its Table 5) | 80-bit |
+| [LAHW19] | not stated in the paper | 80-bit |
+| [LSHW25] | 583 B including a 67-byte message, i.e. 516 B | 80-bit |
+| **CL-CPPA v2** | **175 B** full, **77 B** cached, 86.8 B average | **128-bit** |
+
+**Features.**
+
+| Feature | [PCPA] | [LAHW19] | [LSHW25] | **v2** |
+|---|---|---|---|---|
+| No pairings | ✔ | ✔ | ✘ | ✔ |
+| No key escrow (certificateless) | ✔ | ✔ | ✔ | ✔ |
+| Vehicle public key bound into the partial-key hash | ✘ | ✘ | — (different construction) | ✔ ($X$ in $h_i$) |
+| Batch or aggregate verification | ✘ | ✔ | ✔ | ✔ (measured) |
+| Precomputed (online/offline) signing | ✘ | ✔ | ✘ | ✔ (hedged nonce) |
+| Limit of one pseudonym per period (Sybil) | ✘ | ✘ | ✘ | ✔ |
+| Tracing checkable by a third party | ✘ | ✘ | ✘ | ✔ (Chaum–Pedersen) |
+| Authority cannot frame a vehicle | not analysed | not analysed | not analysed | ✔ (registration signature) |
+| Revocation mechanism specified | ✘ | ✘ | ✘ | ✔ (signed per-epoch CRL) |
+| Replay protection beyond a timestamp | ✘ | ✘ | ✘ | ✔ (replay cache) |
+| Whole scheme implemented and timed | primitives timed, scheme estimated | ✘ (unit costs borrowed) | ✘ (unit costs borrowed) | ✔ |
+
+✘ means the paper does not describe it; — means not applicable. Binding the public key matters: [LSHW25] shows that the earlier scheme of Cahyadi et al. (2022) is broken by public-key replacement and by a malicious key-generation centre, so this is a known failure point of certificateless VANET schemes.
+
+### Contribution statement
+
+CL-CPPA v2 is a pairing-free certificateless authentication scheme for VANET beacons, built only from Schnorr signatures, hashed ElGamal and a Chaum–Pedersen proof on P-256. Compared with the published certificateless schemes above, it adds four properties none of them provides together: **(1)** a one-pseudonym-per-epoch rule that caps Sybil attacks without trusting the vehicle's hardware, **(2)** tracing that a judge can check instead of trusting the authority, **(3)** registration signatures so that even the authority cannot frame a vehicle, and **(4)** a specified, signed revocation list. It keeps the efficiency of the best pairing-free designs (1.3 µs online signing, one double multiplication per verification) at a higher security level (128-bit), and every number is measured on a working implementation, which also showed that the usual small-exponent batch assumption fails in OpenSSL.
 
 ## 7. Network simulation (OMNeT++)
 
