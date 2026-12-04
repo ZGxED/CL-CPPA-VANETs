@@ -12,7 +12,7 @@ Update this file at the end of every work session: what was done, what is next, 
 | 3 | Benchmarks (8) | ✅ done |
 | 4 | Security + performance docs, comparison (4–6) | ✅ done (comparison with 3 papers read in full) |
 | 5 | Report (9) | 🟨 first full draft (`report/report.md` → `report.docx`); names and team review pending |
-| 6 | Presentation (10) | ⬜ not started |
+| 6 | Presentation (10) | 🟨 18-slide deck with speaker notes (claude.ai artifact, see log); rehearsal pending |
 | 7 | OMNeT++ bonus | ✅ done (plain OMNeT++ 6.5, no Veins/SUMO) |
 
 Legend: ⬜ not started · 🟨 in progress · ✅ done · ⛔ blocked
@@ -24,6 +24,7 @@ Legend: ⬜ not started · 🟨 in progress · ✅ done · ⛔ blocked
 - Contribution statement written (§6). References split into checked / metadata-only / to verify in Notes.md §6.
 - Study guide extended (simulation, revocation, beacon fields, self-check, Q16–Q20).
 - Report: full draft of all 11 sections in `report/report.md`, built to Word with `pandoc report.md -o report.docx --resource-path=.:.. --toc` (no LaTeX installed). References verified (Notes.md §6).
+- Slides: 18 slides with speaker notes split PRESENTER 1 (slides 1–9, 18) / PRESENTER 2 (10–17), at https://claude.ai/artifact/1nnjCh4sY5eSpBCNrVx21r (private; downloads as .pptx or PDF). Presenter names are placeholders.
 
 ### 2026-12-03 (session 5)
 - OMNeT++ 6.5.0 installed in `~/tools/omnetpp-6.5.0`. Wrote `simulation/`: Authority (RA + TA), RSU, Vehicle, Medium; every crypto operation uses the real library. Small library addition: `Verifier::expand()` and `has_tag()` (tests still 62/62).
